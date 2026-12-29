@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 200" width="400" height="200" font-family="Arial, Helvetica, sans-serif" font-size="18">
+<rect width="400" height="200" fill="#ffffff"/><g transform="translate(32,0)">
+<line x1="108" y1="95" x2="158" y2="95" stroke="#000" stroke-width="2"/>
+<line x1="182" y1="95" x2="232" y2="95" stroke="#000" stroke-width="2"/>
+<line x1="167" y1="106" x2="167" y2="146" stroke="#000" stroke-width="2"/>
+<line x1="173" y1="106" x2="173" y2="146" stroke="#000" stroke-width="2"/>
+<line x1="90" y1="86" x2="58" y2="52" stroke="#000" stroke-width="2"/>
+<line x1="90" y1="104" x2="58" y2="138" stroke="#000" stroke-width="2"/>
+<line x1="250" y1="86" x2="282" y2="52" stroke="#000" stroke-width="2"/>
+<line x1="250" y1="104" x2="282" y2="138" stroke="#000" stroke-width="2"/>
+<text x="95" y="101" text-anchor="middle" fill="#000">N</text>
+<text x="170" y="101" text-anchor="middle" fill="#000">C</text>
+<text x="245" y="101" text-anchor="middle" fill="#000">N</text>
+<text x="170" y="166" text-anchor="middle" fill="#000">O</text>
+<text x="54" y="50" text-anchor="end" fill="#000">CH₂OH</text>
+<text x="54" y="150" text-anchor="end" fill="#000">CH₂OH</text>
+<text x="286" y="50" text-anchor="start" fill="#000">CH₂OH</text>
+<text x="286" y="150" text-anchor="start" fill="#000">CH₂OH</text>
+</g></svg>

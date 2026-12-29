@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <link rel="stylesheet" href="subject.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body>
+  <div class="container">
+    <div class="brand">
+
+      <img src="logo.png" alt="Brain Logo">
+
+      <div class="brand-text">
+        <h1>Sigma <span>Quiz</span></h1>
+        <p>Learn · Practice · Succeed</p>
+      </div>
+    </div>
+    </span>
+    <nav class="nav">
+      <ul class="bar">
+        <li>
+          <i class="fa-solid fa-home"></i>
+          <a href="#" class="homebtn">Home</a>
+        </li>
+        <li>
+          <i class="fa-solid fa-book-open"></i>
+          <a href="#" class="subjbtn"> Subjects</a>
+        </li>
+        <li>
+          <i class="fa-solid fa-clock-rotate-left"></i>
+          <a href="history.html">History</a>
+        </li>
+        <li>
+          <a href="history.html#streak">🔥 Streak</a>
+        </li>
+        <li>
+          <i class="fa-solid fa-user"></i>
+          About
+        </li>
+      </ul>
+    </nav>
+    <div class="btn">
+      <button class="button2"><a href="#">Log out</a></button>
+    </div>
+  </div>
+  <div class="subjectsection">
+    <h1>Select Your <span>Subject</span></h1>
+
+    <p class="subtitle">
+      choose your subject and start your quiz .
+    </p>
+
+    <div class="line"></div>
+    <div class="subj">
+      <div class="box">
+        <div class="in">
+          <i class="fa-solid fa-atom"></i>
+          <p class="ph">Physics</p>
+          <span class="num">Explore the laws of nature and the universe</span>
+        </div>
+      </div>
+      <div class="box">
+        <div class="in">
+          <i class="fa-solid fa-flask"></i>
+          <p class="ph">Chemistry</p>
+          <span class="num">Dive into matter and it's interactions</span>
+        </div>
+      </div>
+      <div class="box">
+        <div class="in">
+          <i class="fa-solid fa-leaf"></i>
+          <p class="ph">Biology</p>
+          <span class="num">Discover life and living organisms</span>
+        </div>
+      </div>
+      <div class="box">
+        <div class="in">
+          <i class="fa-solid fa-calculator"></i>
+          <p class="ph">Mathematics</p>
+          <span class="num">Unlock the power of numbers</span>
+        </div>
+      </div>
+      <div class="box">
+        <div class="in">
+          <i class="fa-solid fa-desktop"></i>
+          <p class="ph">Computer Science</p>
+          <span class="num">Explore the world of code and technology</span>
+        </div>
+      </div>
+      <div class="box">
+        <div class="in">
+          <i class="fa-solid fa-landmark"></i>
+          <p class="ph">History</p>
+          <span class="num">Learn from the past to understand the future</span>
+        </div>
+      </div>
+    </div>
+    <div class="letbutton">
+      <button class="letsStart">
+        <i class="fa-solid fa-rocket"></i>
+        Let's Start
+      </button>
+    </div>
+
+  </div>
+  <script>
+    if (!localStorage.getItem("userName")) {
+      alert("Login your account");
+      window.location.href = "login.html";
+    }
+  </script>
+  <script>
+    document.querySelector(".homebtn").addEventListener("click", function () {
+      window.location.href = "index.html";
+    });
+    document.querySelector(".subjbtn").addEventListener("click", function () {
+      window.location.href = "index.html#subjects";
+    });
+    document.querySelector(".button2").addEventListener("click", function () {
+      localStorage.removeItem("userName");
+      window.location.href = "index.html";
+    });
+    let selectedSubject = null;
+
+    document.querySelectorAll(".box").forEach(function (box) {
+      box.addEventListener("click", function () {
+        document.querySelectorAll(".box").forEach(function (b) {
+          b.style.outline = "none";
+        });
+        box.style.outline = "3px solid #6c63ff";
+        selectedSubject = box.querySelector(".ph").innerText;
+      });
+    });
+
+    document.querySelector(".letsStart").addEventListener("click", function () {
+      if (!selectedSubject) {
+        alert("Please select a subject first");
+        return;
+      }
+      localStorage.setItem("selectedSubject", selectedSubject);
+      window.location.href = "topic.html";
+    });
+  </script>
+</body>

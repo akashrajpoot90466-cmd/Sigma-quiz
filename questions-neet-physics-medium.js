@@ -1,0 +1,32 @@
+// [topic, question, option1, option2, option3, option4, correct option number]
+module.exports = [
+  // Units and Measurements (NEET PYQs)
+  ['Units and Measurements', 'The angle of 1 minute of arc in radian is nearly equal to?', '4.85 x 10^-4 rad', '4.80 x 10^-6 rad', '1.75 x 10^-2 rad', '2.91 x 10^-4 rad', 4],
+  ['Units and Measurements', 'The unit of thermal conductivity is?', 'W m^-1 K^-1', 'J m K^-1', 'J m^-1 K^-1', 'W m K^-1', 1],
+  ['Units and Measurements', 'The quantities which have the same dimensions as those of solid angle are?', 'Strain and arc', 'Angular speed and stress', 'Strain and angle', 'Stress and angle', 3],
+  ['Units and Measurements', 'A force is defined by F = at^2 + bt at a given time t, where a and b are constants. Which factor is dimensionless?', 'abt', 'ab/t', 'bt/a', 'at/b', 4],
+  ['Units and Measurements', 'Plane angle and solid angle have?', 'Both units and dimensions', 'Units but no dimensions', 'Dimensions but no units', 'No units and no dimensions', 2],
+  ['Units and Measurements', 'The dimension [MLT^-2 A^-2] belongs to the?', 'Electric permittivity', 'Magnetic flux', 'Self inductance', 'Magnetic permeability', 4],
+  ['Units and Measurements', 'If E and G respectively denote energy and gravitational constant, then E/G has the dimensions of?', '[M][L^-1][T^-1]', '[M][L^0][T^0]', '[M^2][L^-2][T^-1]', '[M^2][L^-1][T^0]', 4],
+  ['Units and Measurements', 'Dimensions of stress are?', '[ML^2T^-2]', '[ML^0T^-2]', '[ML^-1T^-2]', '[MLT^-2]', 3],
+  ['Units and Measurements', 'If force [F], acceleration [A] and time [T] are chosen as fundamental quantities, the dimensions of energy are?', '[F][A][T^2]', '[F][A][T^-1]', '[F][A^-1][T]', '[F][A][T]', 1],
+  ['Units and Measurements', 'Which combination of c, G and e^2/(4 pi e0) gives a quantity with the dimension of length? (c = speed of light, G = gravitational constant, e = charge)', 'c^2 [G e^2/(4 pi e0)]^(1/2)', '(1/c^2) [e^2/(G 4 pi e0)]^(1/2)', '(1/c^2) G e^2/(4 pi e0)', '(1/c^2) [G e^2/(4 pi e0)]^(1/2)', 4],
+  ['Units and Measurements', 'Planck constant (h), speed of light (c) and gravitational constant (G) are fundamental constants. Which combination has the dimension of length?', 'sqrt(hc/G)', 'sqrt(Gc) / h^(3/2)', 'sqrt(hG) / c^(3/2)', 'sqrt(hG) / c^(5/2)', 3],
+  ['Units and Measurements', 'If energy (E), velocity (V) and time (T) are chosen as fundamental quantities, the dimensional formula of surface tension will be?', '[E V^-1 T^-2]', '[E V^-2 T^-2]', '[E^-2 V^-1 T^-3]', '[E V^-2 T^-1]', 2],
+  ['Units and Measurements', 'The critical velocity of a liquid flowing through a tube is proportional to (eta^x rho^y r^z), where eta is viscosity, rho is density and r is the radius. The values of x, y and z are?', '1, 1, 1', '1, -1, -1', '-1, -1, 1', '-1, -1, -1', 2],
+  ['Units and Measurements', 'If force (F), velocity (V) and time (T) are taken as fundamental units, the dimensions of mass are?', '[F V T^-1]', '[F V T^-2]', '[F V^-1 T^-1]', '[F V^-1 T]', 4],
+  ['Units and Measurements', 'The errors in measurement which arise due to unpredictable fluctuations in temperature and voltage supply are?', 'Random errors', 'Instrumental errors', 'Personal errors', 'Least count errors', 1],
+  ['Units and Measurements', 'A metal wire has mass (0.4 +- 0.002) g, radius (0.3 +- 0.001) mm and length (5 +- 0.02) cm. The maximum possible percentage error in the measurement of density will nearly be?', '1.4%', '1.2%', '1.3%', '1.6%', 4],
+  ['Units and Measurements', 'The percentage error in the measurement of g = 4 pi^2 L / T^2 is? (L = 10 +- 0.1 cm, T = 100 +- 1 s)', '7%', '2%', '5%', '3%', 4],
+  ['Units and Measurements', 'A clock gives the readings 1.25 s, 1.24 s, 1.27 s, 1.21 s and 1.28 s. What is the percentage relative error in the observations?', '4%', '16%', '1.6%', '2%', 3],
+  ['Units and Measurements', 'The percentage errors in A, B, C and D are 1%, 2%, 3% and 4% respectively. The maximum percentage error in X = A^2 B^(1/2) / (C^(1/3) D^3) will be?', '(3/13)%', '16%', '-10%', '10%', 2],
+  ['Units and Measurements', 'Four quantities a, b, c and d are measured with percentage errors 1%, 2%, 3% and 4% respectively. Quantity P = a^3 b^2 / (c d). The percentage error in P is?', '4%', '14%', '10%', '7%', 2],
+  ['Units and Measurements', 'The diameter of a spherical bob measured with vernier callipers gave 3.33 cm, 3.32 cm, 3.34 cm, 3.33 cm and 3.32 cm. The mean diameter to appropriate significant figures is?', '3.328 cm', '3.3 cm', '3.33 cm', '3.32 cm', 3],
+  ['Units and Measurements', 'The area of a rectangular field of length 55.3 m and breadth 25 m, after rounding off to correct significant digits (in m^2), is?', '14 x 10^2', '138 x 10^1', '1382', '1382.5', 1],
+  ['Units and Measurements', 'Taking into account significant figures, what is the value of 9.99 m - 0.0099 m?', '9.98 m', '9.980 m', '9.9 m', '9.9801 m', 1],
+  ['Units and Measurements', 'The pitch of an error-free screw gauge is 1 mm and the circular scale has 100 divisions. The pitch scale reads 1 mm and the 63rd division coincides with the reference line. The diameter of the wire is?', '1.63 cm', '0.163 cm', '0.163 m', '1.63 m', 2],
+  ['Units and Measurements', 'In a vernier calipers, (N + 1) divisions of the vernier scale coincide with N divisions of the main scale. If 1 MSD represents 0.1 mm, the vernier constant (in cm) is?', '100 N', '10 (N + 1)', '1 / (10 N)', '1 / (100 (N + 1))', 4],
+  ['Units and Measurements', 'A screw gauge reads: main scale 0 mm, circular scale 52 divisions. 1 mm on the main scale corresponds to 100 divisions on the circular scale. The diameter of the wire is?', '0.026 cm', '0.26 cm', '0.052 cm', '0.52 cm', 3],
+  ['Units and Measurements', 'A screw gauge has a least count of 0.01 mm and 50 divisions on its circular scale. The pitch of the screw gauge is?', '0.25 mm', '0.5 mm', '1.0 mm', '0.01 mm', 2],
+  ['Units and Measurements', 'A screw gauge of least count 0.001 cm shows main scale reading 5 mm and circular scale reading 25 divisions. The zero error is -0.004 cm. The correct diameter of the ball is?', '0.053 cm', '0.525 cm', '0.521 cm', '0.529 cm', 4]
+];

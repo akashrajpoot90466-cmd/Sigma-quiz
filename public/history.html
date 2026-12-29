@@ -1,0 +1,222 @@
+ <!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My History</title>
+    <link rel="stylesheet" href="subject.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <style>
+        .hwrap { max-width: 900px; margin: 30px auto; padding: 0 16px; color: #1f1f3d; }
+        .hcard { background: #fff; border: 1px solid #e3e1ff; border-radius: 12px; padding: 16px; margin-bottom: 16px; overflow-x: auto; }
+        .htop { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+        .htop h2 { margin: 0; color: #6c63ff; }
+        .hbtn { background: #6c63ff; color: #fff; border: 0; border-radius: 8px; padding: 9px 16px; cursor: pointer; }
+        .hwrap table { width: 100%; border-collapse: collapse; }
+        .hwrap th, .hwrap td { padding: 8px; border-bottom: 1px solid #eee; text-align: left; }
+        .hwrap summary { cursor: pointer; font-weight: 600; }
+        .bad { color: #d93025; }
+        .good { color: #188038; }
+        .opt { max-width: 140px; vertical-align: middle; }
+        #calendar { max-width: 360px; margin: 0 auto 16px; }
+        .grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; text-align: center; margin-top: 12px; }
+        .day { padding: 8px 0; border: 0; border-radius: 50%; background: none; color: inherit; font: inherit; cursor: pointer; }
+        .picked { box-shadow: 0 0 0 3px #b9b5ff; }
+        .done { background: #6c63ff; color: #fff; }
+        .today { outline: 2px solid #6c63ff; outline-offset: 1px; }
+        .hcard { border-radius: 18px; box-shadow: 0 8px 24px rgba(108, 99, 255, 0.14); }
+        .hwrap .htop h2 { color: #fff; }
+        .hwrap > .htop { background: linear-gradient(135deg, #6c63ff, #3b2fd9); border: 0; }
+        #calendar { max-width: 420px; padding: 22px; }
+        .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 18px; text-align: center; }
+        .stats div { background: #f1f0ff; border-radius: 14px; padding: 12px 4px; font-size: 14px; }
+        .stats b { display: block; font-size: 28px; color: #6c63ff; }
+        .stats div:first-child { background: #fff1e6; }
+        .stats div:first-child b { color: #f4711f; }
+        .day { width: 42px; height: 42px; padding: 0; margin: auto; }
+        .day:hover { background: #e3e1ff; color: #1f1f3d; }
+        .done, .done:hover { background: linear-gradient(135deg, #8b83ff, #5a4ff0); color: #fff; }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="brand">
+            <img src="logo.png" alt="Brain Logo">
+            <div class="brand-text">
+                <h1>Sigma <span>Quiz</span></h1>
+                <p>Learn · Practice · Succeed</p>
+            </div>
+        </div>
+        <nav class="nav">
+            <ul class="bar">
+                <li><i class="fa-solid fa-home"></i> <a href="index.html">Home</a></li>
+                <li><i class="fa-solid fa-book-open"></i> <a href="index.html#subjects">Subjects</a></li>
+                <li><i class="fa-solid fa-clock-rotate-left"></i> <a href="history.html">History</a></li>
+                <li><a href="history.html#streak">🔥 Streak</a></li>
+                <li><i class="fa-solid fa-user"></i> About</li>
+            </ul>
+        </nav>
+        <div class="btn">
+            <button class="button2" id="logout">Log out</button>
+        </div>
+    </div>
+
+    <div class="hwrap">
+        <div class="hcard htop">
+            <h2 id="who">My History</h2>
+        </div>
+
+        <div class="hcard" id="calendar" hidden>
+            <div class="stats" id="streakText"></div>
+            <div class="htop">
+                <button class="hbtn" id="prev" aria-label="Previous month">‹</button>
+                <strong id="month"></strong>
+                <button class="hbtn" id="next" aria-label="Next month">›</button>
+            </div>
+            <div class="grid" id="days"></div>
+        </div>
+
+        <div id="dayInfo"></div>
+
+        <div class="hcard" id="summary">Loading...</div>
+        <div id="attempts"></div>
+    </div>
+
+    <script>
+        const email = localStorage.getItem("userEmail");
+        if (!localStorage.getItem("userName") || !email) {
+            alert("Login your account");
+            window.location.href = "login.html";
+        }
+
+        const $ = id => document.getElementById(id);
+        const esc = t => String(t ?? "Not answered").replace(/[&<>"]/g,
+            c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+        const show = t => String(t).startsWith("img:")
+            ? '<img class="opt" src="images/' + esc(t.slice(4)) + '">' : esc(t);
+        const toDate = s => new Date(s.replace(" ", "T") + "Z");
+        const key = d => d.getFullYear() + "-" + d.getMonth() + "-" + d.getDate();
+        const active = new Set();
+        let allRows = [];
+        let picked = "";
+        let view = new Date();
+        view.setDate(1);
+
+        function drawCalendar() {
+            const y = view.getFullYear(), m = view.getMonth();
+            $("month").textContent = view.toLocaleString("en-IN", { month: "long", year: "numeric" });
+            let html = ["S", "M", "T", "W", "T", "F", "S"].map(d => "<b>" + d + "</b>").join("");
+            html += "<span></span>".repeat(view.getDay());
+            const last = new Date(y, m + 1, 0).getDate();
+            for (let i = 1; i <= last; i++) {
+                const k = key(new Date(y, m, i));
+                html += '<button type="button" data-key="' + k + '" class="day' + (k === picked ? " picked" : "") + (active.has(k) ? " done" : "") +
+                    (k === key(new Date()) ? " today" : "") + '">' + i + "</button>";
+            }
+            $("days").innerHTML = html;
+        }
+
+        function drawStreak() {
+            const d = new Date();
+            if (!active.has(key(d))) d.setDate(d.getDate() - 1);
+            let current = 0;
+            while (active.has(key(d))) {
+                current++;
+                d.setDate(d.getDate() - 1);
+            }
+            let best = 0;
+            active.forEach(function (k) {
+                const [y, m, day] = k.split("-").map(Number);
+                if (active.has(key(new Date(y, m, day - 1)))) return;
+                let n = 0;
+                while (active.has(key(new Date(y, m, day + n)))) n++;
+                best = Math.max(best, n);
+            });
+            $("streakText").innerHTML = "<div><b>🔥 " + current + "</b>Current streak</div><div><b>" + best +
+                "</b>Best streak</div><div><b>" + active.size + "</b>Active days</div>";
+        }
+
+        function card(r) {
+            const info = r.details ? JSON.parse(r.details) : null;
+            const wrong = !info ? "<p>Wrong questions were not saved for this older attempt.</p>"
+                : info.wrong.length === 0 ? '<p class="good">All correct!</p>'
+                    : info.wrong.map(w => "<p><b>" + esc(w.question) + '</b><br><span class="bad">Your answer: ' +
+                        show(w.yourAnswer ?? "Not answered") + '</span><br><span class="good">Correct answer: ' +
+                        show(w.correctAnswer) + "</span></p>").join("");
+            return '<details class="hcard"><summary>' + esc(r.subject) +
+                (info && info.topic ? " - " + esc(info.topic) : "") + " | Marks: " + r.score + "/" + r.total +
+                " | " + toDate(r.date).toLocaleString("en-IN") + "</summary>" + wrong + "</details>";
+        }
+
+        function showDay() {
+            const list = allRows.filter(r => key(toDate(r.date)) === picked);
+            const [y, m, d] = picked.split("-").map(Number);
+            const title = picked ? new Date(y, m, d).toLocaleDateString("en-IN", { dateStyle: "long" }) : "";
+            const solved = list.reduce((n, r) => n + r.total, 0);
+            const right = list.reduce((n, r) => n + r.score, 0);
+            $("dayInfo").innerHTML = !picked ? '<div class="hcard">Click a date to see what you did that day.</div>'
+                : '<div class="hcard"><b>' + title + "</b><br>" + (list.length
+                    ? "Quizzes: " + list.length + " | Solved: " + solved + " | Correct: " + right + " | Wrong: " + (solved - right)
+                    : "No quiz attempted on this day.") + "</div>" + list.map(card).join("");
+        }
+
+        function applyView() {
+            const streak = location.hash === "#streak";
+            $("calendar").hidden = !streak;
+            $("dayInfo").hidden = !streak;
+            $("summary").hidden = streak;
+            $("attempts").hidden = streak;
+            $("who").textContent = localStorage.getItem("userName") + (streak ? "'s Streak" : "'s History");
+            showDay();
+        }
+
+        async function load() {
+            const res = await fetch("/history?email=" + encodeURIComponent(email));
+            if (!res.ok) throw new Error();
+            const rows = await res.json();
+            allRows = rows;
+            const totals = {};
+
+            rows.forEach(function (r) {
+                active.add(key(toDate(r.date)));
+                const t = totals[r.subject] ||= { total: 0, right: 0 };
+                t.total += r.total;
+                t.right += r.score;
+            });
+
+            $("summary").innerHTML = rows.length
+                ? "<table><tr><th>Subject</th><th>Solved</th><th>Correct</th><th>Wrong</th></tr>" +
+                Object.entries(totals).map(([s, t]) => "<tr><td>" + esc(s) + "</td><td>" + t.total +
+                    '</td><td class="good">' + t.right + '</td><td class="bad">' + (t.total - t.right) + "</td></tr>").join("") +
+                "</table>"
+                : 'No quiz attempted yet. <a href="subject.html">Start your first quiz</a>';
+
+            $("attempts").innerHTML = rows.map(card).join("");
+            applyView();
+
+            drawStreak();
+            drawCalendar();
+        }
+
+        $("days").onclick = e => {
+            if (!e.target.dataset.key) return;
+            picked = e.target.dataset.key;
+            drawCalendar();
+            showDay();
+        };
+        $("prev").onclick = () => { view.setMonth(view.getMonth() - 1); drawCalendar(); };
+        $("next").onclick = () => { view.setMonth(view.getMonth() + 1); drawCalendar(); };
+        $("logout").onclick = () => {
+            localStorage.removeItem("userName");
+            localStorage.removeItem("userEmail");
+            window.location.href = "index.html";
+        };
+        window.addEventListener("hashchange", applyView);
+        applyView();
+        load().catch(() => $("who").textContent = "Could not load history. Restart the server and refresh the page.");
+    </script>
+</body>
+
+</html>

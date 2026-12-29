@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 160" width="260" height="160">
+<defs>
+<marker id="ar" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#222"/></marker>
+<pattern id="h" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#222" stroke-width="1"/></pattern>
+</defs>
+<rect width="260" height="160" fill="#fff"/>
+<g font-family="Arial, sans-serif" font-size="13" fill="#222" stroke="#222" stroke-width="2" stroke-linejoin="round">
+<line x1="40" y1="30" x2="210" y2="130" stroke-width="2"/>
+<line x1="30" y1="130" x2="240" y2="130" stroke-width="1.5"/>
+<g transform="translate(74,50) rotate(30.5)"><rect x="-14" y="-22" width="28" height="22" fill="url(#h)"/>
+</g>
+<line x1="80" y1="40" x2="80" y2="86" stroke-width="2" marker-end="url(#ar)"/>
+<text x="86" y="82" text-anchor="start" font-size="12" fill="#222" stroke="none">mg</text>
+<line x1="88" y1="38" x2="120" y2="57" stroke-width="2" marker-end="url(#ar)"/>
+<path d="M182,130 A28,28 0 0 1 185.9,115.8" fill="none" stroke="#e53935" stroke-width="2"/>
+<text x="166" y="124" text-anchor="start" font-size="14" fill="#e53935" stroke="none">θ</text>
+</g></svg>

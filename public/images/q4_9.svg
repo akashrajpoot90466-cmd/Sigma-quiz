@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 190" width="240" height="190">
+<defs>
+<marker id="ar" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#222"/></marker>
+<pattern id="h" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#222" stroke-width="1"/></pattern>
+</defs>
+<rect width="240" height="190" fill="#fff"/>
+<g font-family="Arial, sans-serif" font-size="13" fill="#222" stroke="#222" stroke-width="2" stroke-linejoin="round">
+<line x1="100" y1="12" x2="180" y2="12" stroke-width="2"/>
+<line x1="100" y1="12" x2="106" y2="4" stroke-width="1"/>
+<line x1="108" y1="12" x2="114" y2="4" stroke-width="1"/>
+<line x1="116" y1="12" x2="122" y2="4" stroke-width="1"/>
+<line x1="124" y1="12" x2="130" y2="4" stroke-width="1"/>
+<line x1="132" y1="12" x2="138" y2="4" stroke-width="1"/>
+<line x1="140" y1="12" x2="146" y2="4" stroke-width="1"/>
+<line x1="148" y1="12" x2="154" y2="4" stroke-width="1"/>
+<line x1="156" y1="12" x2="162" y2="4" stroke-width="1"/>
+<line x1="164" y1="12" x2="170" y2="4" stroke-width="1"/>
+<line x1="172" y1="12" x2="178" y2="4" stroke-width="1"/>
+<polyline points="140,12 140,22 128,28 152,38 128,48 152,58 128,68 152,78 140,84 140,94" fill="none"/>
+<rect x="112" y="94" width="56" height="34" fill="#eeedff"/>
+<text x="140" y="116" text-anchor="middle" font-size="13" fill="#222" stroke="none">A</text>
+<text x="176" y="116" text-anchor="start" font-size="13" fill="#222" stroke="none">3m</text>
+<line x1="140" y1="128" x2="140" y2="142" stroke-width="2"/>
+<rect x="120" y="142" width="40" height="28" fill="#eeedff"/>
+<text x="140" y="161" text-anchor="middle" font-size="13" fill="#222" stroke="none">B</text>
+<text x="166" y="161" text-anchor="start" font-size="13" fill="#222" stroke="none">m</text>
+</g></svg>

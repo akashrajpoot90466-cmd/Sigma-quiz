@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>sign up</title>
+    <link rel="stylesheet" href="sign.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body>
+    <div class="container">
+        <div class="brand">
+
+            <img src="logo.png" alt="Brain Logo">
+
+            <div class="brand-text">
+                <h1>Sigma <span>Quiz</span></h1>
+                <p>Learn · Practice · Succeed</p>
+            </div>
+
+        </div>
+
+
+
+        </span>
+        <nav class="nav">
+            <ul class="bar">
+                <li>
+                    <i class="fa-solid fa-home"></i>
+                    <a href="#" class="homebtn">Home</a>
+                </li>
+                <li>
+                    <i class="fa-solid fa-book-open"></i>
+                    <a href="#" class="subjectsbtn">Subjects</a>
+                </li>
+                <li>
+                    <i class="fa-solid fa-clock-rotate-left"></i>
+                    <a href="history.html">History</a>
+                </li>
+                <li>
+                    <a href="history.html#streak">🔥 Streak</a>
+                </li>
+                <li>
+                    <i class="fa-solid fa-user"></i>
+                    About
+                </li>
+            </ul>
+        </nav>
+        <div class="btn">
+            <button class="button">Login</button>
+        </div>
+    </div>
+
+    <div class="container2">
+        <div class="signpage">
+
+            <h1>Create Your <span>Account</span></h1>
+
+            <p class="subtitle">
+                Join thousands of learners and start your journey.
+            </p>
+
+            <div class="line"></div>
+            <div class="buttons">
+                <div class="input">
+                    <div class="name">
+                        <input type="text" id="fullName" placeholder="Full Name">
+                    </div>
+                </div>
+                <div class="input">
+                    <div class="user">
+                        <input type="text" id="username" placeholder="Username">
+                    </div>
+                </div>
+            </div>
+            <div class="buttons2">
+                <div class="btns">
+                    <input type="text" id="email" placeholder="Email Address">
+                </div>
+                <div class="btns">
+                    <input type="password" id="password" placeholder="Password">
+                </div>
+                <div class="btns">
+                    <input type="password" id="confirmPassword" placeholder="Confirm Password">
+                </div>
+                <div class="terms">
+                    <input type="checkbox" id="terms" required>
+
+                    <div class="term">
+                        I agree to the
+                        <a href="#">Terms of Service</a>
+                        and
+                        <a href="#">Privacy Policy</a>
+                    </div>
+                </div>
+                <div class="finalbtn">
+                    <button class="signupen" id="signupBtn">
+                        Sign up
+                    </button>
+                </div>
+                <div class="google">
+                    <div class="headings">
+                        <span>or continue with</span>
+                    </div>
+                    <div class="social-buttons">
+
+                        <div id="googleBtn"></div>
+
+                        <button class="social-btn facebook-btn">
+                            <i class="fa-brands fa-facebook-f"></i>
+                            <span>Facebook</span>
+                        </button>
+
+                        <button class="social-btn apple-btn">
+                            <i class="fa-brands fa-apple"></i>
+                            <span>Apple</span>
+                        </button>
+
+                    </div>
+                    <div class="acc">
+                        <div class="first">Already have an account <span class="log"><a href="#"
+                                    id="LOGIN">login</a></span></div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+    <script>
+        document.querySelector(".homebtn").addEventListener("click", function () {
+            window.location.href = "index.html";
+        })
+        document.querySelector(".subjectsbtn").addEventListener("click", function () {
+            window.location.href = "index.html#subjects";
+        })
+        document.querySelector(".button").addEventListener("click", function () {
+            window.location.href = "login.html";
+        })
+        document.querySelector("#LOGIN").addEventListener("click", function () {
+            window.location.href = "login.html";
+        })
+        document.querySelector("#signupBtn").addEventListener("click", async function () {
+            const name = document.querySelector("#fullName").value;
+            const username = document.querySelector("#username").value;
+            const email = document.querySelector("#email").value;
+            const password = document.querySelector("#password").value;
+            const confirmPassword = document.querySelector("#confirmPassword").value;
+
+            if (password !== confirmPassword) {
+                alert("Password and Confirm Password do not match");
+                return;
+            }
+
+            const res = await fetch("/signup", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ name, username, email, password })
+            });
+            const data = await res.json();
+            alert(data.message);
+
+            if (res.ok) {
+                window.location.href = "login.html";
+            }
+        });
+        window.addEventListener("load", function () {
+            google.accounts.id.initialize({
+                client_id: "840632088838-61ho2ij1k2gl8ghqfrr6ocq785dicg67.apps.googleusercontent.com",
+                callback: async function (response) {
+                    const res = await fetch("/google-login", {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({ credential: response.credential })
+                    });
+                    const data = await res.json();
+                    alert(data.message);
+
+                    if (res.ok) {
+                        localStorage.setItem("userName", data.name);
+                        localStorage.setItem("userEmail", data.email);
+                        window.location.href = "index.html";
+                    }
+                }
+            });
+
+            google.accounts.id.renderButton(document.getElementById("googleBtn"), {
+                theme: "outline",
+                size: "large",
+                text: "signup_with"
+            });
+        });
+
+
+
+    </script>
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+</body>
+
+</html>

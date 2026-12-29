@@ -1,0 +1,190 @@
+ <!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Select Level</title>
+  <link rel="stylesheet" href="subject.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <style>
+    .count-card {
+      width: 420px;
+      max-width: 90%;
+      margin: 25px auto;
+      padding: 0 0 22px;
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: 0 8px 25px rgba(108, 99, 255, 0.25);
+      overflow: hidden;
+      text-align: center;
+      font-family: Arial, sans-serif;
+    }
+
+    .count-card::before {
+      content: "";
+      display: block;
+      height: 8px;
+      background: linear-gradient(90deg, #6c63ff, #3b82f6, #22c55e);
+    }
+
+    .count-title {
+      margin-top: 18px;
+      font-size: 24px;
+      font-weight: bold;
+      color: #222;
+    }
+
+    .count-sub {
+      margin-top: 8px;
+      font-size: 16px;
+      color: #666;
+    }
+
+    .count-badge {
+      display: inline-block;
+      padding: 2px 12px;
+      background: #eeedff;
+      color: #6c63ff;
+      border-radius: 12px;
+      font-weight: bold;
+    }
+
+    .count-card input {
+      width: 140px;
+      margin-top: 18px;
+      padding: 12px;
+      font-size: 32px;
+      font-weight: bold;
+      text-align: center;
+      color: #6c63ff;
+      border: 3px solid #e0e0f5;
+      border-radius: 14px;
+      outline: none;
+    }
+
+    .count-card input:focus {
+      border-color: #6c63ff;
+    }
+  </style>
+</head>
+
+<body>
+  <script>
+    if (!localStorage.getItem("userName")) {
+      alert("Login your account");
+      window.location.href = "login.html";
+    }
+    if (!localStorage.getItem("selectedTopic")) {
+      window.location.href = "subject.html";
+    }
+  </script>
+
+  <div class="subjectsection">
+    <h1>Select Your <span>Level</span></h1>
+    <p class="subtitle" id="info"></p>
+    <div class="line"></div>
+
+    <div class="subj" id="levelList"></div>
+
+    <div id="countBox" class="count-card" style="display:none">
+      <div class="count-title">How many questions?</div>
+      <div class="count-sub">Maximum available: <span class="count-badge" id="maxCount"></span></div>
+      <input type="number" id="countInput" min="1">
+
+      <div class="count-title">Time limit (minutes)</div>
+      <div class="count-sub">Choose between <span class="count-badge">1 - 180</span> minutes</div>
+      <input type="number" id="timeInput" min="1" max="180">
+    </div>
+
+    <div class="letbutton">
+      <button class="letsStart" id="nextBtn">Next</button>
+    </div>
+  </div>
+
+  <script>
+    const levels = ["Easy", "Medium", "Hard"];
+
+    document.querySelector("#info").innerText =
+      localStorage.getItem("selectedSubject") + " > " + localStorage.getItem("selectedTopic");
+
+    const list = document.querySelector("#levelList");
+    let selectedLevel = null;
+    let maxCount = 0;
+
+    const notes = {
+      "Physics": { "Medium": "NEET PYQs", "Hard": "JEE Main &amp; Advanced PYQs" },
+      "Chemistry": { "Medium": "NEET PYQs", "Hard": "JEE Main &amp; Advanced PYQs" },
+      "Biology": { "Medium": "NEET PYQs", "Hard": "NEET PYQs" },
+      "Mathematics": { "Medium": "JEE Main PYQs", "Hard": "JEE Advanced PYQs" }
+    };
+
+    levels.forEach(function (l) {
+      const subjectNotes = notes[localStorage.getItem("selectedSubject")] || {};
+       const note = subjectNotes[l] || (l === "Easy" ? "Fundamental Questions" : "");
+      const box = document.createElement("div");
+      box.className = "box";
+      box.innerHTML = '<div class="in"><p class="ph">' + l + '</p>' +
+        (note ? '<span class="num">' + note + '</span>' : '') + '</div>';
+      box.addEventListener("click", async function () {
+        list.querySelectorAll(".box").forEach(function (b) { b.style.outline = "none"; });
+        box.style.outline = "3px solid #6c63ff";
+        selectedLevel = l;
+        maxCount = 0;
+
+        const url = "/question-count?subject=" + encodeURIComponent(localStorage.getItem("selectedSubject")) +
+          "&topic=" + encodeURIComponent(localStorage.getItem("selectedTopic")) +
+          "&level=" + encodeURIComponent(l);
+        const res = await fetch(url);
+        const data = await res.json();
+        maxCount = data.count;
+
+        const countBox = document.querySelector("#countBox");
+        const countInput = document.querySelector("#countInput");
+
+        if (maxCount === 0) {
+          countBox.style.display = "none";
+          alert("No questions available for " + l + " level in this chapter yet");
+          return;
+        }
+
+        document.querySelector("#maxCount").innerText = maxCount;
+        countInput.max = maxCount;
+        countInput.value = Math.min(10, maxCount);
+        document.querySelector("#timeInput").value = Math.min(10, maxCount);
+        countBox.style.display = "block";
+      });
+      list.appendChild(box);
+    });
+
+    document.querySelector("#nextBtn").addEventListener("click", function () {
+      if (!selectedLevel) {
+        alert("Please select a level first");
+        return;
+      }
+      if (maxCount === 0) {
+        alert("No questions available for this level");
+        return;
+      }
+
+      const n = parseInt(document.querySelector("#countInput").value, 10);
+      if (!n || n < 1 || n > maxCount) {
+        alert("Please enter a number between 1 and " + maxCount);
+        return;
+      }
+
+      const t = parseInt(document.querySelector("#timeInput").value, 10);
+      if (!t || t < 1 || t > 180) {
+        alert("Please enter time between 1 and 180 minutes");
+        return;
+      }
+
+      localStorage.setItem("selectedLevel", selectedLevel);
+      localStorage.setItem("questionCount", n);
+      localStorage.setItem("quizMinutes", t);
+      window.location.href = "quiz.html";
+    });
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 190" width="240" height="190">
+<defs>
+<marker id="ar" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#222"/></marker>
+<pattern id="h" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#222" stroke-width="1"/></pattern>
+</defs>
+<rect width="240" height="190" fill="#fff"/>
+<g font-family="Arial, sans-serif" font-size="13" fill="#222" stroke="#222" stroke-width="2" stroke-linejoin="round">
+<line x1="120" y1="50" x2="120" y2="14" stroke-width="2" marker-end="url(#ar)"/>
+<text x="106" y="22" text-anchor="start" font-size="13" fill="#222" stroke="none">F</text>
+<line x1="162" y1="62" x2="162" y2="32" stroke-width="2" marker-end="url(#ar)"/>
+<text x="170" y="50" text-anchor="start" font-size="13" fill="#222" stroke="none">v</text>
+<rect x="100" y="50" width="40" height="26" fill="#eeedff"/>
+<text x="120" y="68" text-anchor="middle" font-size="13" fill="#222" stroke="none">m</text>
+<line x1="120" y1="76" x2="120" y2="98" stroke-width="2"/>
+<rect x="100" y="98" width="40" height="30" fill="#eeedff"/>
+<text x="120" y="118" text-anchor="middle" font-size="13" fill="#222" stroke="none">2m</text>
+<line x1="120" y1="128" x2="120" y2="146" stroke-width="2"/>
+<rect x="100" y="146" width="40" height="36" fill="#eeedff"/>
+<text x="120" y="169" text-anchor="middle" font-size="13" fill="#222" stroke="none">3m</text>
+</g></svg>

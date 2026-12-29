@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz</title>
+    <link rel="stylesheet" href="subject.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <style>
+        .options {
+    width: 600px;
+    max-width: 90%;
+    margin: 20px auto;
+}
+        .option {
+            background: #fff;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            padding: 15px 20px;
+            margin-bottom: 15px;
+            cursor: pointer;
+            text-align: left;
+            font-size: 18px;
+        }
+
+        .option:hover {
+            border-color: #6c63ff;
+        }
+
+        .option.selected {
+            border-color: #6c63ff;
+            background: #eeedff;
+        }
+
+        .option .letter {
+            display: inline-block;
+            width: 32px;
+            height: 32px;
+            line-height: 32px;
+            text-align: center;
+            border-radius: 50%;
+            background: #6c63ff;
+            color: #fff;
+            font-weight: bold;
+            margin-right: 15px;
+        }
+
+        #questionText {
+            width: 800px;
+            max-width: 90%;
+            margin: 20px auto;
+            padding: 20px 25px;
+            background: rgba(255, 255, 255, 0.85);
+            border-radius: 12px;
+            font-family: Arial, sans-serif;
+            font-size: 20px;
+            line-height: 1.5;
+            color: #222;
+            text-align: left;
+        }
+
+        #questionImg {
+            display: block;
+           max-width: min(500px, 90%);
+            max-height: 300px;
+            margin: 10px auto;
+            background: #fff;
+            padding: 10px;
+            border-radius: 10px;
+        }
+
+        .option img {
+            max-height: 120px;
+            max-width: 100%;
+            vertical-align: middle;
+        }
+
+        html,
+        body,
+        .subjectsection {
+            background: #f4f5ff;
+        }
+
+        #prevBtn,
+        #nextBtn,
+        #skipBtn {
+            width: 130px;
+            height: 44px;
+            padding: 0;
+            font-size: 16px;
+            border-radius: 10px;
+        }
+
+        #timerBox {
+            position: fixed;
+            top: 15px;
+            right: 20px;
+            padding: 10px 18px;
+            background: #6c63ff;
+            color: #fff;
+            border-radius: 25px;
+            font-family: Arial, sans-serif;
+            font-size: 20px;
+            font-weight: bold;
+            box-shadow: 0 4px 12px rgba(108, 99, 255, 0.4);
+            z-index: 1000;
+            display: none;
+        }
+
+        #timerBox.low {
+            background: #ef4444;
+        }
+
+        #timeUpBox {
+            position: fixed;
+            top: 70px;
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 14px 22px;
+            background: #ef4444;
+            color: #fff;
+            border-radius: 12px;
+            font-family: Arial, sans-serif;
+            font-size: 18px;
+            font-weight: bold;
+            box-shadow: 0 4px 14px rgba(239, 68, 68, 0.5);
+            z-index: 1000;
+            display: none;
+            text-align: center;
+        }
+
+        #timeUpBox button {
+            margin-left: 12px;
+            padding: 6px 14px;
+            border: none;
+            border-radius: 8px;
+            background: #fff;
+            color: #ef4444;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        @media (max-width: 600px) {
+    #questionText {
+        font-size: 17px;
+        padding: 15px;
+    }
+
+    .option {
+        font-size: 15px;
+        padding: 12px 15px;
+    }
+
+    .option .letter {
+        width: 28px;
+        height: 28px;
+        line-height: 28px;
+        margin-right: 10px;
+    }
+
+    #prevBtn,
+    #nextBtn,
+    #skipBtn {
+        width: 90px;
+        height: 40px;
+        font-size: 14px;
+    }
+
+    #timerBox {
+        top: 10px;
+        right: 10px;
+        font-size: 16px;
+        padding: 6px 12px;
+    }
+
+    #timeUpBox {
+        width: 90%;
+        font-size: 15px;
+    }
+}
+    </style>
+</head>
+
+<body>
+    <script>
+        if (!localStorage.getItem("userName")) {
+            alert("Login your account");
+            window.location.href = "login.html";
+        }
+        if (!localStorage.getItem("selectedLevel")) {
+            window.location.href = "subject.html";
+        }
+    </script>
+
+    <div id="timerBox"></div>
+    <div id="timeUpBox">
+        Time's up! Auto-submitting in <span id="graceSec">10</span> s
+        <button id="submitNowBtn">Submit now</button>
+    </div>
+
+    <div class="subjectsection">
+        <h1>Sigma <span>Quiz</span></h1>
+        <p class="subtitle" id="info"></p>
+        <div class="line"></div>
+
+        <h2 id="questionText"></h2>
+        <img id="questionImg" style="display:none">
+        <div class="options" id="optionList"></div>
+
+        <div class="letbutton">
+            <button class="letsStart" id="prevBtn" style="margin-right:15px">Previous</button>
+            <button class="letsStart" id="nextBtn">Next</button>
+            <button class="letsStart" id="skipBtn" style="margin-left:15px">Skip</button>
+        </div>
+    </div>
+
+    <script>
+        const subject = localStorage.getItem("selectedSubject");
+        const topic = localStorage.getItem("selectedTopic");
+        const level = localStorage.getItem("selectedLevel");
+
+        document.querySelector("#info").innerText = subject + " > " + topic + " > " + level;
+
+        let questions = [];
+        let current = 0;
+        let selectedOption = null;
+        let answers = [];
+
+        function fmt(t) {
+            return String(t)
+                .replace(/\broot\s*\(/g, "√(")
+                .replace(/\broot\s+(\d+)/g, "√$1")
+                .replace(/\bsqrt\s*\(/g, "√(")
+                .replace(/\^\(([^)]+)\)/g, "<sup>$1</sup>")
+                .replace(/\^(-?\d+(?:\.\d+)?|-?[a-zA-Z])/g, "<sup>$1</sup>")
+                .replace(/(\d)\s*degrees?/g, "$1°")
+                .replace(/ x (?=\d)/g, " × ")
+                .replace(/\+-/g, "±")
+                .replace(/\be0\b/g, "ε₀")
+                .replace(/\balpha\b/g, "α")
+                .replace(/\bbeta\b/g, "β")
+                .replace(/\bgamma\b/g, "γ")
+                .replace(/\bdelta\b/g, "δ")
+                .replace(/\btheta\b/g, "θ")
+                .replace(/\bomega\b/g, "ω")
+                .replace(/\blambda\b/g, "λ")
+                .replace(/\beta\b/g, "η")
+                .replace(/\brho\b/g, "ρ")
+                .replace(/\bmu\b/g, "μ")
+                .replace(/\bpi\b/g, "π");
+        }
+
+        async function loadQuestions() {
+            const url = "/questions?subject=" + encodeURIComponent(subject) +
+                "&topic=" + encodeURIComponent(topic) +
+                "&level=" + encodeURIComponent(level) +
+                "&count=" + encodeURIComponent(localStorage.getItem("questionCount") || "");
+            const res = await fetch(url);
+            questions = await res.json();
+
+            if (questions.length === 0) {
+                alert("No questions available for this selection yet");
+                window.location.href = "subject.html";
+                return;
+            }
+            answers = questions.map(function () { return 0; });
+            showQuestion();
+            startTimer();
+        }
+
+        function showQuestion() {
+            const q = questions[current];
+            selectedOption = answers[current] || null;
+
+            document.querySelector("#questionText").innerHTML = (current + 1) + ". " + fmt(q.question);
+
+            const qImg = document.querySelector("#questionImg");
+            if (q.image) {
+                qImg.src = "images/" + q.image;
+                qImg.style.display = "block";
+            } else {
+                qImg.style.display = "none";
+            }
+
+            const list = document.querySelector("#optionList");
+            list.innerHTML = "";
+
+            const letters = ["A", "B", "C", "D"];
+            [q.option1, q.option2, q.option3, q.option4].forEach(function (text, i) {
+                const box = document.createElement("div");
+                box.className = "option";
+                if (selectedOption === i + 1) {
+                    box.classList.add("selected");
+                }
+                const content = text.startsWith("img:")
+                    ? '<img src="images/' + text.slice(4) + '">'
+                    : fmt(text);
+                box.innerHTML = '<span class="letter">' + letters[i] + '</span>' + content;
+                box.addEventListener("click", function () {
+                    if (box.classList.contains("selected")) {
+                        box.classList.remove("selected");
+                        selectedOption = null;
+                        return;
+                    }
+                    list.querySelectorAll(".option").forEach(function (b) { b.classList.remove("selected"); });
+                    box.classList.add("selected");
+                    selectedOption = i + 1;
+                });
+                list.appendChild(box);
+            });
+
+            document.querySelector("#prevBtn").style.display = current === 0 ? "none" : "inline-block";
+            document.querySelector("#nextBtn").innerText =
+                current === questions.length - 1 ? "Finish" : "Next";
+        }
+
+        function finishQuiz() {
+            const result = questions.map(function (q, i) {
+                return { id: q.id, selected: answers[i] || 0 };
+            });
+            localStorage.setItem("quizAnswers", JSON.stringify(result));
+            localStorage.removeItem("quizStartedAt");
+            window.location.href = "result.html";
+        }
+
+        function goNext() {
+            if (current < questions.length - 1) {
+                current++;
+                showQuestion();
+            } else {
+                finishQuiz();
+            }
+        }
+
+        document.querySelector("#nextBtn").addEventListener("click", function () {
+            if (!selectedOption) {
+                alert("Please select an option, or press Skip");
+                return;
+            }
+            answers[current] = selectedOption;
+            goNext();
+        });
+
+        document.querySelector("#skipBtn").addEventListener("click", function () {
+            answers[current] = 0;
+            goNext();
+        });
+
+        document.querySelector("#prevBtn").addEventListener("click", function () {
+            answers[current] = selectedOption || 0;
+            if (current > 0) {
+                current--;
+                showQuestion();
+            }
+        });
+
+        /* ---------- Timer, alarm and auto submit ---------- */
+        const quizMinutes = parseInt(localStorage.getItem("quizMinutes"), 10);
+        const GRACE_SECONDS = 10;
+        let endTime = 0;
+        let alarmStarted = false;
+        let submitted = false;
+        const alarmSound = new Audio("siren_alarm.mp3");
+        alarmSound.preload = "auto";
+        let alarmUnlocked = false;
+
+        function unlockAudio() {
+            if (alarmUnlocked) return;
+            alarmUnlocked = true;
+            alarmSound.muted = true;
+            alarmSound.play().then(function () {
+                alarmSound.pause();
+                alarmSound.currentTime = 0;
+                alarmSound.muted = false;
+            }).catch(function () {
+                alarmSound.muted = false;
+                alarmUnlocked = false;
+            });
+        }
+        document.addEventListener("click", unlockAudio);
+        document.addEventListener("keydown", unlockAudio);
+
+        function startAlarm() {
+            alarmStarted = true;
+            alarmSound.muted = false;
+            alarmSound.currentTime = 0;
+            alarmSound.play().catch(function () { });
+            document.querySelector("#timeUpBox").style.display = "block";
+        }
+
+        function autoSubmit() {
+            if (submitted) return;
+            submitted = true;
+            alarmSound.pause();
+            answers[current] = selectedOption || 0;
+            finishQuiz();
+        }
+
+        function formatTime(sec) {
+            const m = Math.floor(sec / 60);
+            const s = sec % 60;
+            return String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
+        }
+
+        function tick() {
+            const now = Date.now();
+            const left = Math.ceil((endTime - now) / 1000);
+            const timerBox = document.querySelector("#timerBox");
+
+            if (left > 0) {
+                timerBox.innerText = "⏱ " + formatTime(left);
+                timerBox.classList.toggle("low", left <= 60);
+                return;
+            }
+
+            timerBox.innerText = "⏱ 00:00";
+            timerBox.classList.add("low");
+            if (!alarmStarted) startAlarm();
+
+            const graceLeft = Math.ceil((endTime + GRACE_SECONDS * 1000 - now) / 1000);
+            document.querySelector("#graceSec").innerText = Math.max(graceLeft, 0);
+            if (graceLeft <= 0) autoSubmit();
+        }
+
+        function startTimer() {
+            if (!quizMinutes || quizMinutes < 1) return;
+
+            if (document.referrer.indexOf("level.html") !== -1) {
+                localStorage.removeItem("quizStartedAt");
+            }
+
+            let startedAt = parseInt(localStorage.getItem("quizStartedAt"), 10);
+            const maxAge = (quizMinutes * 60 + GRACE_SECONDS) * 1000;
+            if (!startedAt || Date.now() - startedAt > maxAge) {
+                startedAt = Date.now();
+                localStorage.setItem("quizStartedAt", startedAt);
+            }
+            endTime = startedAt + quizMinutes * 60 * 1000;
+
+            document.querySelector("#timerBox").style.display = "block";
+            document.querySelector("#submitNowBtn").addEventListener("click", autoSubmit);
+            tick();
+            setInterval(tick, 250);
+        }
+                loadQuestions();
+    </script>
+</body>
+
+</html>

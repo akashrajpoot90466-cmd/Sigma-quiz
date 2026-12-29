@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 290" width="340" height="290">
+<defs>
+<marker id="ar" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#222"/></marker>
+<pattern id="h" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#222" stroke-width="1"/></pattern>
+</defs>
+<rect width="340" height="290" fill="#fff"/>
+<g font-family="Arial, sans-serif" font-size="13" fill="#222" stroke="#222" stroke-width="2" stroke-linejoin="round">
+<rect x="42" y="185" width="206" height="85" fill="#a8d4ee" stroke="none"/>
+<rect x="112" y="70" width="46" height="180" fill="#a8d4ee" stroke="none"/>
+<path d="M40,160 V270 H250 V160" fill="none" stroke-width="3"/>
+<path d="M110,250 V30 H160 V250" fill="none" stroke-width="4"/>
+<line x1="42" y1="185" x2="108" y2="185" stroke-width="1.5"/>
+<line x1="162" y1="185" x2="248" y2="185" stroke-width="1.5"/>
+<line x1="112" y1="70" x2="158" y2="70" stroke-width="1.5"/>
+<circle cx="80" cy="185" r="4" fill="#3b4cf0" stroke="none"/>
+<circle cx="135" cy="70" r="4" fill="#3b4cf0" stroke="none"/>
+<circle cx="135" cy="128" r="4" fill="#3b4cf0" stroke="none"/>
+<circle cx="135" cy="185" r="4" fill="#3b4cf0" stroke="none"/>
+<text x="72" y="177" text-anchor="start" font-size="13" fill="#222" stroke="none">A</text>
+<text x="124" y="62" text-anchor="start" font-size="13" fill="#222" stroke="none">B</text>
+<text x="145" y="132" text-anchor="start" font-size="13" fill="#222" stroke="none">D</text>
+<text x="124" y="177" text-anchor="start" font-size="13" fill="#222" stroke="none">C</text>
+<line x1="92" y1="99" x2="92" y2="73" stroke-width="2" marker-end="url(#ar)"/>
+<line x1="92" y1="99" x2="92" y2="126" stroke-width="2" marker-end="url(#ar)"/>
+<text x="76" y="103" text-anchor="start" font-size="13" fill="#222" stroke="none">L</text>
+<line x1="186" y1="157" x2="186" y2="131" stroke-width="2" marker-end="url(#ar)"/>
+<line x1="186" y1="157" x2="186" y2="184" stroke-width="2" marker-end="url(#ar)"/>
+<text x="196" y="161" text-anchor="start" font-size="13" fill="#222" stroke="none">h</text>
+<line x1="205" y1="76" x2="166" y2="76" stroke-width="2" marker-end="url(#ar)"/>
+<text x="210" y="81" text-anchor="start" font-size="13" fill="#222" stroke="none">Tube</text>
+<line x1="278" y1="212" x2="254" y2="212" stroke-width="2" marker-end="url(#ar)"/>
+<text x="284" y="217" text-anchor="start" font-size="13" fill="#222" stroke="none">Jar</text>
+</g></svg>

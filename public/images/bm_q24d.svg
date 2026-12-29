@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 300" width="180" height="300" font-family="Arial, Helvetica, sans-serif">
+<rect width="180" height="300" fill="#ffffff"/>
+<text x="90" y="30" text-anchor="middle" font-size="16" fill="#000">CH=NOH</text>
+<text x="90" y="272" text-anchor="middle" font-size="16" fill="#000">CH₂OH</text>
+<g stroke="#000" stroke-width="2"><line x1="90" y1="38" x2="90" y2="254"/>
+<line x1="60" y1="80" x2="120" y2="80"/>
+<line x1="60" y1="125" x2="120" y2="125"/>
+<line x1="60" y1="170" x2="120" y2="170"/>
+<line x1="60" y1="215" x2="120" y2="215"/>
+</g>
+<text x="54" y="85" text-anchor="end" font-size="16" fill="#000">H</text>
+<text x="126" y="85" text-anchor="start" font-size="16" fill="#000">OH</text>
+<text x="54" y="130" text-anchor="end" font-size="16" fill="#000">OH</text>
+<text x="126" y="130" text-anchor="start" font-size="16" fill="#000">H</text>
+<text x="54" y="175" text-anchor="end" font-size="16" fill="#000">OH</text>
+<text x="126" y="175" text-anchor="start" font-size="16" fill="#000">H</text>
+<text x="54" y="220" text-anchor="end" font-size="16" fill="#000">H</text>
+<text x="126" y="220" text-anchor="start" font-size="16" fill="#000">OH</text>
+</svg>

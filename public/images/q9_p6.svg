@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 185" width="300" height="185">
+<defs>
+<marker id="ar" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#222"/></marker>
+<pattern id="h" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#222" stroke-width="1"/></pattern>
+</defs>
+<rect width="300" height="185" fill="#fff"/>
+<g font-family="Arial, sans-serif" font-size="13" fill="#222" stroke="#222" stroke-width="2" stroke-linejoin="round">
+<polygon points="60,111 235,40 235,100 60,139" fill="#eeeeee" stroke="none"/>
+<line x1="62" y1="115.2" x2="233" y2="49.0" stroke-width="1" stroke-dasharray="4 3" stroke="#777"/>
+<line x1="62" y1="120.0" x2="233" y2="59.2" stroke-width="1" stroke-dasharray="4 3" stroke="#777"/>
+<line x1="62" y1="125.0" x2="233" y2="70.0" stroke-width="1" stroke-dasharray="4 3" stroke="#777"/>
+<line x1="62" y1="130.0" x2="233" y2="80.8" stroke-width="1" stroke-dasharray="4 3" stroke="#777"/>
+<line x1="62" y1="134.8" x2="233" y2="91.0" stroke-width="1" stroke-dasharray="4 3" stroke="#777"/>
+<line x1="60" y1="111" x2="235" y2="40" stroke-width="2"/>
+<line x1="60" y1="139" x2="235" y2="100" stroke-width="2"/>
+<ellipse cx="60" cy="125" rx="8" ry="14" fill="#fff"/>
+<ellipse cx="235" cy="70" rx="10" ry="30" fill="none"/>
+<text x="38" y="164" text-anchor="start" font-size="14" fill="#222" stroke="none">X</text>
+<text x="254" y="34" text-anchor="start" font-size="14" fill="#222" stroke="none">Y</text>
+<line x1="60" y1="155" x2="235" y2="155" stroke-width="1.2" stroke-dasharray="3 3"/>
+<line x1="235" y1="100" x2="235" y2="155" stroke-width="1.2" stroke-dasharray="3 3"/>
+<text x="100" y="173" text-anchor="start" font-size="11" fill="#222" stroke="none">Horizontal</text>
+</g></svg>

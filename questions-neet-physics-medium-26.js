@@ -1,0 +1,31 @@
+ // [topic, question, option1, option2, option3, option4, correct option number, image (optional)]
+const T = 'Nuclei';
+module.exports = [
+  [T,'The mass defect of a nucleus arises due to:','Loss of electrons','Conversion of mass to binding energy','Gain of neutrons','Spontaneous decay',2],
+  [T,'In nuclear fusion, the resulting nucleus has:','Greater mass than the reactants','Less mass than the reactants','Equal mass as the reactants','No mass change',2],
+  [T,'Calculate the energy equivalent to a mass defect of 0.1 u. (1 u = 931.5 MeV)','9.315 MeV','93.15 MeV','931.5 MeV','0.9315 MeV',2],
+  [T,'Nuclear fusion occurs at:','Extremely high temperatures','Room temperature','Very low temperatures','Temperatures below the melting point of the reactants',1],
+  [T,'The binding energy per nucleon is maximum for the element:','Hydrogen','Iron (Fe)','Uranium','Helium',2],
+  [T,'The radius of a nucleus varies with mass number A as:','R = R₀A^(1/3)','R = R₀A','R = R₀A^(2/3)','R = R₀A²',1],
+  [T,'Nuclear fission is:','The splitting of a heavy nucleus into two lighter nuclei, releasing energy and neutrons','The joining of two light nuclei to form a heavier nucleus','The emission of an alpha particle by a nucleus','The emission of an electron from a nucleus',1],
+  [T,'The atomic mass unit (u) is defined as:','The mass of one proton','One-twelfth the mass of a carbon-12 atom','The mass of one hydrogen atom','One-twelfth the mass of an oxygen-16 atom',2],
+  [T,'A nucleus of mass number 189 splits into two nuclei having mass numbers 125 and 64. The ratio of the radii of the two daughter nuclei respectively is:','25 : 16','1 : 1','4 : 5','5 : 4',4],
+  [T,'The energy equivalent of 0.5 g of a substance is:','4.5 × 10¹³ J','1.5 × 10¹³ J','0.5 × 10¹³ J','4.5 × 10¹⁶ J',1],
+  [T,'If the radius of the ²⁷₁₃Al nucleus is taken to be R_Al, then the radius of the ¹²⁵₅₃Te nucleus is nearly:','(5/3) R_Al','(3/5) R_Al','(13/53)^(1/3) R_Al','(53/13)^(1/3) R_Al',1],
+  [T,'A nucleus with mass number 240 breaks into two fragments each of mass number 120. The binding energy per nucleon of the unfragmented nucleus is 7.6 MeV while that of the fragments is 8.5 MeV. The total gain in the binding energy in the process is:','9.4 MeV','804 MeV','216 MeV','0.9 MeV',3],
+  [T,'Select the correct statements among the following: A. Slow neutrons can cause fission in ²³⁵₉₂U than fast neutrons. B. α-rays are helium nuclei. C. β-rays are fast moving electrons or positrons. D. γ-rays are electromagnetic radiations of wavelengths larger than X-rays.','A, B and C only','A, B and D only','A and B only','C and D only',1],
+  [T,'The half life of a radioactive substance is 20 minutes. In how much time will the activity of the substance drop to (1/16)th of its initial value?','80 minutes','20 minutes','40 minutes','60 minutes',1],
+  [T,'Statement I: The law of radioactive decay states that the number of nuclei undergoing decay per unit time is inversely proportional to the total number of nuclei in the sample. Statement II: The half life of a radionuclide is the sum of the life time of all nuclei, divided by the initial concentration of the nuclei at time t = 0. Choose the most appropriate answer:','Statement I is incorrect but Statement II is correct','Both Statement I and Statement II are correct','Both Statement I and Statement II are incorrect','Statement I is correct but Statement II is incorrect',3],
+  [T,'At any instant, two elements X₁ and X₂ have the same number of radioactive atoms. If the decay constants of X₁ and X₂ are 10λ and λ respectively, then the time when the ratio of their atoms becomes 1/e respectively will be:','1/(5λ)','1/(11λ)','1/(9λ)','1/(6λ)',3],
+  [T,'The half life of a radioactive sample undergoing α-decay is 1.4 × 10¹⁷ s. If the number of nuclei in the sample is 2.0 × 10²¹, the activity of the sample is nearly:','10⁵ Bq','10⁶ Bq','10³ Bq','10⁴ Bq',4],
+  [T,'For a radioactive material, the half-life is 10 minutes. If initially there are 600 nuclei, the time taken (in minutes) for the disintegration of 450 nuclei is:','30','10','20','15',3],
+  [T,'Radioactive material A has decay constant 8λ and material B has decay constant λ. Initially they have the same number of nuclei. After what time will the ratio of the number of nuclei of material A to that of B be 1/e?','1/(7λ)','1/(8λ)','1/(9λ)','1/λ',1],
+  [T,'The half-life of a radioactive substance is 30 minutes. The time (in minutes) taken between 40% decay and 85% decay of the same radioactive substance is:','45','60','15','30',2],
+  [T,'A radio isotope X with a half life of 1.4 × 10⁹ years decays to Y which is stable. A sample of the rock from a cave was found to contain X and Y in the ratio 1 : 7. The age of the rock is:','1.96 × 10⁹ years','3.92 × 10⁹ years','4.20 × 10⁹ years','8.40 × 10⁹ years',3],
+  [T,'The half life of a radioactive isotope X is 20 years. It decays to another element Y which is stable. The two elements X and Y were found to be in the ratio 1 : 7 in a sample of a given rock. The age of the rock is estimated to be:','100 years','40 years','60 years','80 years',3],
+  [T,'In the given nuclear reaction, the element X is: ²²₁₁Na → X + e⁺ + ν','²²₁₂Mg','²²₁₁Na','²¹₁₀Ne','²²₁₀Ne',4],
+  [T,'A radioactive nucleus ᴬ_Z X undergoes spontaneous decay in the sequence X → B (Z−1) → C (Z−3) → D (Z−2), where Z is the atomic number of element X. The possible decay particles in the sequence are:','α, β⁺, β⁻','β⁺, α, β⁻','β⁻, α, β⁺','α, β⁻, β⁺',2],
+  [T,'When a uranium isotope ²³⁵₉₂U is bombarded with a neutron, it generates ⁸⁹₃₆Kr, three neutrons and:','⁹¹₄₀Zr','¹⁰¹₃₆Kr','¹⁰³₃₆Kr','¹⁴⁴₅₆Ba',4],
+  [T,'The binding energy per nucleon of ⁷₃Li and ⁴₂He nuclei are 5.60 MeV and 7.06 MeV, respectively. In the nuclear reaction ⁷₃Li + ¹₁H → ⁴₂He + ⁴₂He + Q, the value of the energy Q released is:','19.6 MeV','−2.4 MeV','8.4 MeV','17.3 MeV',4],
+  [T,'A certain mass of hydrogen is changed to helium by the process of fusion. The mass defect in the fusion reaction is 0.02866 u. The energy liberated per u is: (given 1 u = 931 MeV)','13.35 MeV','2.67 MeV','26.7 MeV','6.675 MeV',4]
+];
