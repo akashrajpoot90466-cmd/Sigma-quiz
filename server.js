@@ -183,6 +183,8 @@ db.exec(`
 `);
 
 const setImage = db.prepare('UPDATE questions SET image = ? WHERE question = ? AND topic = ?');
+db.exec('CREATE INDEX IF NOT EXISTS idx_questions ON questions(question, topic)');
+db.exec('BEGIN');
 
 questionFiles.forEach(function (f) {
   const list = require(f[1]);
@@ -196,6 +198,7 @@ questionFiles.forEach(function (f) {
     }
   });
 });
+db.exec('COMMIT');
 db.exec("UPDATE questions SET subject = 'Chemistry' WHERE subject = 'chemistry'");
 app.post('/signup', (req, res) => {
   const { name, username, email, password } = req.body;
