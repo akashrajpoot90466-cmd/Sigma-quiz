@@ -272,8 +272,9 @@ app.post('/signup', (req, res) => {
     db.prepare('INSERT INTO users (name, username, email, password) VALUES (?, ?, ?, ?)')
       .run(name, username, email, salt + ':' + hash);
     res.json({ message: 'Signup successful' });
-  } catch (err) {
-    res.status(400).json({ message: 'This email is already registered' });
+   } catch (err) {
+    console.log('OTP send failed:', err.message, err.cause ? err.cause.message : '');
+    res.status(500).json({ message: 'Could not send OTP' });
   }
 });
 
