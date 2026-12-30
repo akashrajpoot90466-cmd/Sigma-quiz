@@ -10,8 +10,10 @@ app.use(express.json());
 app.use(express.static('public'));
 
 const db = new DatabaseSync('quiz.db');
+const Database = require('libsql');
+const udb = new Database(process.env.TURSO_DATABASE_URL, { authToken: process.env.TURSO_AUTH_TOKEN });
 
-db.exec(`
+udb.exec(`
   CREATE TABLE IF NOT EXISTS users (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     name TEXT NOT NULL,
@@ -20,10 +22,10 @@ db.exec(`
   )
 `);
 try {
-  db.exec('ALTER TABLE users ADD COLUMN username TEXT');
+  udb.exec('ALTER TABLE users ADD COLUMN username TEXT');
 } catch (err) { }
-db.exec('CREATE UNIQUE INDEX IF NOT EXISTS idx_users_username ON users(username)');
-db.exec(`
+udb.exec('CREATE UNIQUE INDEX IF NOT EXISTS idx_users_username ON users(username)');
+udb.exec(`
   CREATE TABLE IF NOT EXISTS results (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     email TEXT NOT NULL,
@@ -34,7 +36,7 @@ db.exec(`
   )
 `);
 try {
-  db.exec('ALTER TABLE results ADD COLUMN details TEXT');
+  udb.exec('ALTER TABLE results ADD COLUMN details TEXT');
 } catch (err) { }
 db.exec(`
   CREATE TABLE IF NOT EXISTS questions (
@@ -208,7 +210,7 @@ app.post('/send-otp', async (req, res) => {
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
     return res.status(400).json({ message: 'Please enter a valid email' });
   }
-  if (db.prepare('SELECT id FROM users WHERE email = ?').get(email)) {
+  if (udb.prepare('SELECT id FROM users WHERE email = ?').get(email)) {
     return res.status(400).json({ message: 'This email is already registered' });
   }
   const old = otps.get(email);
@@ -253,7 +255,7 @@ app.post('/signup', (req, res) => {
     });
   }
 
-  if (db.prepare('SELECT id FROM users WHERE username = ?').get(username)) {
+  if (udb.prepare('SELECT id FROM users WHERE username = ?').get(username)) {
     return res.status(400).json({ message: 'This username is already taken' });
   }
     const saved = otps.get(String(email).trim());
@@ -269,7 +271,7 @@ app.post('/signup', (req, res) => {
   const hash = crypto.scryptSync(password, salt, 64).toString('hex');
 
   try {
-    db.prepare('INSERT INTO users (name, username, email, password) VALUES (?, ?, ?, ?)')
+    udb.prepare('INSERT INTO users (name, username, email, password) VALUES (?, ?, ?, ?)')
       .run(name, username, email, salt + ':' + hash);
     res.json({ message: 'Signup successful' });
    } catch (err) {
@@ -281,7 +283,7 @@ app.post('/signup', (req, res) => {
 app.post('/login', (req, res) => {
   const { email, password } = req.body;
 
-  const user = db.prepare('SELECT * FROM users WHERE email = ?').get(email);
+  const user = udb.prepare('SELECT * FROM users WHERE email = ?').get(email);
 
   if (user && user.password.includes(':')) {
     const [salt, hash] = user.password.split(':');
@@ -310,12 +312,12 @@ app.post('/google-login', async (req, res) => {
       return res.status(401).json({ message: 'Google login failed' });
     }
 
-    let user = db.prepare('SELECT * FROM users WHERE email = ?').get(info.email);
+    let user = udb.prepare('SELECT * FROM users WHERE email = ?').get(info.email);
 
     if (!user) {
-      db.prepare('INSERT INTO users (name, email, password) VALUES (?, ?, ?)')
+      udb.prepare('INSERT INTO users (name, email, password) VALUES (?, ?, ?)')
         .run(info.name || info.email, info.email, 'google');
-      user = db.prepare('SELECT * FROM users WHERE email = ?').get(info.email);
+      user = udb.prepare('SELECT * FROM users WHERE email = ?').get(info.email);
     }
 
     res.json({ message: 'Login successful', name: user.name, email: user.email });
@@ -330,7 +332,7 @@ app.post('/save-result', (req, res) => {
     return res.status(400).json({ message: 'Missing result data' });
   }
 
-  db.prepare('INSERT INTO results (email, subject, score, total) VALUES (?, ?, ?, ?)')
+  udb.prepare('INSERT INTO results (email, subject, score, total) VALUES (?, ?, ?, ?)')
     .run(email, subject, score, total);
 
   res.json({ message: 'Result saved' });
@@ -389,7 +391,7 @@ app.post('/submit-quiz', (req, res) => {
 
     const first = getQuestion.get(answers[0].id);
   const details = JSON.stringify({ topic: first ? first.topic : '', wrong });
-  db.prepare('INSERT INTO results (email, subject, score, total, details) VALUES (?, ?, ?, ?, ?)')
+  udb.prepare('INSERT INTO results (email, subject, score, total, details) VALUES (?, ?, ?, ?, ?)')
     .run(email, subject, score, total, details);
   res.json({ score, total, accuracy, wrong });
 });
@@ -494,7 +496,7 @@ app.post('/chat', async (req, res) => {
   }
 });
 app.get('/history', (req, res) => {
-  const rows = db.prepare(
+  const rows = udb.prepare(
     'SELECT subject, score, total, date, details FROM results WHERE email = ? ORDER BY id DESC'
   ).all(String(req.query.email || ''));
   res.json(rows);
