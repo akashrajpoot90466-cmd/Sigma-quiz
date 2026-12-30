@@ -200,6 +200,45 @@ questionFiles.forEach(function (f) {
 });
 db.exec('COMMIT');
 db.exec("UPDATE questions SET subject = 'Chemistry' WHERE subject = 'chemistry'");
+const otps = new Map();
+
+app.post('/send-otp', async (req, res) => {
+  const email = String(req.body.email || '').trim();
+
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    return res.status(400).json({ message: 'Please enter a valid email' });
+  }
+  if (db.prepare('SELECT id FROM users WHERE email = ?').get(email)) {
+    return res.status(400).json({ message: 'This email is already registered' });
+  }
+  const old = otps.get(email);
+  if (old && Date.now() - old.sent < 60000) {
+    return res.status(429).json({ message: 'Please wait 1 minute before trying again' });
+  }
+
+  const code = String(crypto.randomInt(100000, 1000000));
+
+  try {
+    const r = await fetch('https://api.brevo.com/v3/smtp/email', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'api-key': process.env.BREVO_API_KEY },
+      body: JSON.stringify({
+        sender: { name: 'Sigma Quiz', email: process.env.SENDER_EMAIL },
+        to: [{ email }],
+        subject: 'Your Sigma Quiz OTP',
+        textContent: 'Your OTP is ' + code + '. It is valid for 10 minutes.'
+      })
+    });
+    if (!r.ok) {
+      console.log('Brevo error:', await r.text());
+      return res.status(500).json({ message: 'Could not send OTP' });
+    }
+    otps.set(email, { code, sent: Date.now(), tries: 0 });
+    res.json({ message: 'OTP sent to your email' });
+  } catch (err) {
+    res.status(500).json({ message: 'Could not send OTP' });
+  }
+});
 app.post('/signup', (req, res) => {
   const { name, username, email, password } = req.body;
 
@@ -216,6 +255,14 @@ app.post('/signup', (req, res) => {
 
   if (db.prepare('SELECT id FROM users WHERE username = ?').get(username)) {
     return res.status(400).json({ message: 'This username is already taken' });
+  }
+    const saved = otps.get(String(email).trim());
+  if (!saved || Date.now() - saved.sent > 600000 || saved.tries >= 5) {
+    return res.status(400).json({ message: 'Please request a new OTP' });
+  }
+  if (saved.code !== String(req.body.otp || '').trim()) {
+    saved.tries++;
+    return res.status(400).json({ message: 'Wrong OTP' });
   }
 
   const salt = crypto.randomBytes(16).toString('hex');
