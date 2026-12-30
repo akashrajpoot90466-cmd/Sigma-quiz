@@ -24,8 +24,11 @@ function readEmail(req) {
 
 module.exports = function (req, res, next) {
   const path = req.path.toLowerCase().replace(/\/+$/, '');
+    if (path === '/logout') {
+    res.setHeader('Set-Cookie', 'session=; Path=/; Max-Age=0');
+    return res.json({ message: 'Logged out' });
+  }
 
-  // Login ke baad browser ko signed cookie do
   if (path === '/login' || path === '/google-login') {
     const send = res.json.bind(res);
     res.json = function (body) {
