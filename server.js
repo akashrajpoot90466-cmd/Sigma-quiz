@@ -7,6 +7,7 @@ const { DatabaseSync } = require('node:sqlite');
 
 const app = express();
 app.use(express.json());
+app.use(require('./auth'));
 app.use(express.static('public'));
 
 const db = new DatabaseSync('quiz.db');
